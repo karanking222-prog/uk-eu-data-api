@@ -1,0 +1,32 @@
+name: Update UK EU JSON Data API
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update-json-endpoints:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate fresh JSON datasets
+        run: python build_api.py
+
+      - name: Commit and publish to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Auto-update v1 JSON API endpoints"
+          git push
