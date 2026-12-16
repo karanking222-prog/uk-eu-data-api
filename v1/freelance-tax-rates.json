@@ -1,0 +1,37 @@
+{
+  "api": "UK & EU Freelance VAT & Tax Reference",
+  "tax_year": 2026,
+  "updated_utc": "2026-12-16T08:15:07Z",
+  "jurisdictions": {
+    "UK": {
+      "currency": "GBP",
+      "standard_vat_pct": 20.0,
+      "vat_registration_threshold": 90000,
+      "residency_rule_days": 183
+    },
+    "DE": {
+      "currency": "EUR",
+      "standard_vat_pct": 19.0,
+      "small_business_kleinunternehmer_limit": 25000,
+      "residency_rule_days": 183
+    },
+    "FR": {
+      "currency": "EUR",
+      "standard_vat_pct": 20.0,
+      "micro_enterprise_service_limit": 77700,
+      "residency_rule_days": 183
+    },
+    "NL": {
+      "currency": "EUR",
+      "standard_vat_pct": 21.0,
+      "kor_vat_exemption_limit": 20000,
+      "residency_rule_days": 183
+    },
+    "IE": {
+      "currency": "EUR",
+      "standard_vat_pct": 23.0,
+      "vat_services_threshold": 42500,
+      "residency_rule_days": 183
+    }
+  }
+}
